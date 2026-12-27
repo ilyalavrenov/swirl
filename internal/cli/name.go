@@ -10,9 +10,6 @@ import (
 	"github.com/ilyalavrenov/swirl/internal/ipbin"
 )
 
-// Matches the mode converted track files land as.
-const nameFileMode = 0o644
-
 func writeGameName(gdiPath string) (string, error) {
 	sheet, err := gdi.Parse(gdiPath)
 	if err != nil {
@@ -32,9 +29,28 @@ func writeGameName(gdiPath string) (string, error) {
 		return "", err
 	}
 
-	if err := os.WriteFile(filepath.Join(workingDir, "name.txt"), []byte(name), nameFileMode); err != nil {
-		return "", fmt.Errorf("write name.txt: %w", err)
+	if err := writeNameFile(filepath.Join(workingDir, "name.txt"), name); err != nil {
+		return "", err
 	}
 
 	return name, nil
+}
+
+func writeNameFile(path, name string) error {
+	out, err := os.Create(path)
+	if err != nil {
+		return fmt.Errorf("create name.txt: %w", err)
+	}
+	// Closed below so a failed flush is reported; this defer covers only the error paths.
+	defer out.Close()
+
+	if _, err := out.WriteString(name); err != nil {
+		return fmt.Errorf("write name.txt: %w", err)
+	}
+
+	if err := out.Close(); err != nil {
+		return fmt.Errorf("flush name.txt: %w", err)
+	}
+
+	return nil
 }
