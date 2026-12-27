@@ -24,7 +24,7 @@ jobs:
       - uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           # renovate: datasource=github-releases depName=golangci/golangci-lint
-          version: "v2.15.0"
+          version: "v2.16.0"
       - uses: jdx/arbitre@e96132ce6c8d7f0053b56b652f86d8b5ae3e8ef5 # v3.1.0
         with:
           profile: correctness

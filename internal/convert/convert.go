@@ -480,10 +480,19 @@ func cueStanza(number int, cueType, filename string, pregap int) []string {
 }
 
 func writeSheet(path string, lines []string) error {
-	content := strings.Join(lines, "\n") + "\n"
-
-	if err := os.WriteFile(path, []byte(content), fileMode); err != nil {
+	out, err := os.Create(path)
+	if err != nil {
 		return fmt.Errorf("sheet: %w", err)
+	}
+	// Closed below so a failed flush is reported; this defer covers only the error paths.
+	defer out.Close()
+
+	if _, err := out.WriteString(strings.Join(lines, "\n") + "\n"); err != nil {
+		return fmt.Errorf("sheet: %w", err)
+	}
+
+	if err := out.Close(); err != nil {
+		return fmt.Errorf("flush sheet: %w", err)
 	}
 
 	return nil
