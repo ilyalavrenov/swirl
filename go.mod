@@ -9,7 +9,7 @@ require (
 	github.com/mewkiz/flac v1.0.14
 	github.com/stretchr/testify v1.12.1
 	github.com/ulikunitz/xz v0.5.18
-	github.com/urfave/cli/v3 v3.17.0
+	github.com/urfave/cli/v3 v3.17.1
 	golang.org/x/term v0.49.0
 )
 
